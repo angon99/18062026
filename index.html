@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5fd11a8e251d2971c55c6a9b9bfe2ff1 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>5</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>16/06/2026</span>
+                <span style="font-weight: bold;">11</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>17/06/2026</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Wixárika</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tsotsil</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Chol y Mam</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahua, Mixteco y T...</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tsetzal</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 6 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 16/06/2026 a 17/06/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        15
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_5fd11a8e251d2971c55c6a9b9bfe2ff1" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5fd11a8e251d2971c55c6a9b9bfe2ff1 = L.map(
+                "map_5fd11a8e251d2971c55c6a9b9bfe2ff1",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6322c0df4af7fe4f73be19f7d1fe85ea = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6322c0df4af7fe4f73be19f7d1fe85ea.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_deb95c4f9015d66736d3b29ed92537d9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_71cb37b5d96b34aec7d1c603e02b2cd4 = L.circleMarker(
+                [15.7935524, -92.4192662],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_deb95c4f9015d66736d3b29ed92537d9);
+        
+    
+        var popup_38868420487c438da6d5ab6160f2bdef = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b818b03ce3fcde479d9b0bb2128f9094 = $(`<div id="html_b818b03ce3fcde479d9b0bb2128f9094" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Mujeres de Chiapas alertan sobre violencia, crimen organizado y megaproyectos en sus territorios</strong><br>                 <small><strong>📌Lugar:</strong> Chicomuselo, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Chol y Mam</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     La violencia, el crimen organizado y los megaproyectos profundizan la crisis que enfrentan comunidades indígenas                 </p>                 <a href='https://desinformemonos.org/mujeres-de-chiapas-alertan-sobre-violencia-crimen-organizado-y-megaproyectos-en-sus-territorios/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_38868420487c438da6d5ab6160f2bdef.setContent(html_b818b03ce3fcde479d9b0bb2128f9094);
+            
+        
+
+        circle_marker_71cb37b5d96b34aec7d1c603e02b2cd4.bindPopup(popup_38868420487c438da6d5ab6160f2bdef)
+        ;
+
+        
+    
+    
+            circle_marker_71cb37b5d96b34aec7d1c603e02b2cd4.bindTooltip(
+                `<div>
+                     Chol y Mam - Mujeres de Chiapas alertan sobre violencia, crimen organizado y megaproyectos en sus territorios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f796448acf7aca8784178173a3d1d28 = L.circleMarker(
+                [18.6778715, -99.2525404],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_deb95c4f9015d66736d3b29ed92537d9);
+        
+    
+        var popup_08d5f5b39ddbdf71e361b8db70859a18 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f8ffe2b51d62379e7ac640149c08d86e = $(`<div id="html_f8ffe2b51d62379e7ac640149c08d86e" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Denuncian presuntas irregularidades en Comité de Administración del FAISPIAM en Xoxocotla</strong><br>                 <small><strong>📌Lugar:</strong> Xoxocotla, Morelos</small><br>                 <small><strong>👥Pueblo:</strong> Nahua, Mixteco y Tlapaneco</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Integrantes de la comunidad indígena de Xoxocotla denunciaron presuntas irregularidades en el funcionamiento del Comité                 </p>                 <a href='https://www.launion.com.mx/morelos/zona-sur/noticias/295166-denuncian-presuntas-irregularidades-en-comite-de-administracion-del-faispiam-en-xoxocotla.html?utm_term=Autofeed&utm_medium=Social&utm_source=Twitter#Echobox=1781612722' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_08d5f5b39ddbdf71e361b8db70859a18.setContent(html_f8ffe2b51d62379e7ac640149c08d86e);
+            
+        
+
+        circle_marker_8f796448acf7aca8784178173a3d1d28.bindPopup(popup_08d5f5b39ddbdf71e361b8db70859a18)
+        ;
+
+        
+    
+    
+            circle_marker_8f796448acf7aca8784178173a3d1d28.bindTooltip(
+                `<div>
+                     Nahua, Mixteco y Tlapaneco - Denuncian presuntas irregularidades en Comité de Administración del FAISPIAM en Xoxocotla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88329814d335d39f631543cfbdc0a856 = L.circleMarker(
+                [21.5853426, -104.8351876],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_deb95c4f9015d66736d3b29ed92537d9);
+        
+    
+        var popup_39e0f43bd2c5ad733848207bfe25e7f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_061db28b96a81c3032605544c2764386 = $(`<div id="html_061db28b96a81c3032605544c2764386" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pueblos Wixárikas de Nayarit, advierten demandas por uso indebido de símbolos culturales</strong><br>                 <small><strong>📌Lugar:</strong> Tepic, Nayarit</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     A nivel nacional tienen en la mira a 400 entes empresariales, gubernamentales y organizaciones por utilizar                 </p>                 <a href='https://oem.com.mx/eloccidental/mexico/pueblos-wixarikas-de-nayarit-advierten-demandas-por-uso-indebido-de-simbolos-culturales-30561516' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_39e0f43bd2c5ad733848207bfe25e7f2.setContent(html_061db28b96a81c3032605544c2764386);
+            
+        
+
+        circle_marker_88329814d335d39f631543cfbdc0a856.bindPopup(popup_39e0f43bd2c5ad733848207bfe25e7f2)
+        ;
+
+        
+    
+    
+            circle_marker_88329814d335d39f631543cfbdc0a856.bindTooltip(
+                `<div>
+                     Wixárika - Pueblos Wixárikas de Nayarit, advierten demandas por uso indebido de símbolos culturales
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5ac88e4eda8a61038784005b18e0a2f = L.circleMarker(
+                [19.0220464, -98.2872661],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_deb95c4f9015d66736d3b29ed92537d9);
+        
+    
+        var popup_f28212c12461ec5c08eead37e7ca533d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5464cb3bc68a200e6ab45619fe9a6cb1 = $(`<div id="html_5464cb3bc68a200e6ab45619fe9a6cb1" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Representantes de pueblos cholultecas se manifiestan para exigir inclusión de sus estrategias de defensa territorial</strong><br>                 <small><strong>📌Lugar:</strong> San Andrés Cholula, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Habitantes de pueblos originarios se manifestaron frente a la Secretaría de Desarrollo Urbano Sustentable                 </p>                 <a href='https://www.lajornadadeoriente.com.mx/puebla/pueblos-cholultecas-manifiestan-inclusion-estrategias-defensa-territorial/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_f28212c12461ec5c08eead37e7ca533d.setContent(html_5464cb3bc68a200e6ab45619fe9a6cb1);
+            
+        
+
+        circle_marker_c5ac88e4eda8a61038784005b18e0a2f.bindPopup(popup_f28212c12461ec5c08eead37e7ca533d)
+        ;
+
+        
+    
+    
+            circle_marker_c5ac88e4eda8a61038784005b18e0a2f.bindTooltip(
+                `<div>
+                     Nahuas - Representantes de pueblos cholultecas se manifiestan para exigir inclusión de sus estrategias de defensa territorial
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_44e240956a5b70e4709f5c4c037595cb = L.circleMarker(
+                [16.735377, -92.63873],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_deb95c4f9015d66736d3b29ed92537d9);
+        
+    
+        var popup_ba4a3c4953cde73da6be2bb2cf758381 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_743f3421d704490c9a393571093fe473 = $(`<div id="html_743f3421d704490c9a393571093fe473" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Segundo comunicado de la Caravana de documentación del proyecto de la carretera SCLC-Palenque, Chiapas</strong><br>                 <small><strong>📌Lugar:</strong> San Cristóbal de las Casas, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Al Gobierno Federal y Estatal responsabilizamos de las amenazas, hostigamiento y criminalización                 </p>                 <a href='https://radiozapatista.org/?p=54903' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_ba4a3c4953cde73da6be2bb2cf758381.setContent(html_743f3421d704490c9a393571093fe473);
+            
+        
+
+        circle_marker_44e240956a5b70e4709f5c4c037595cb.bindPopup(popup_ba4a3c4953cde73da6be2bb2cf758381)
+        ;
+
+        
+    
+    
+            circle_marker_44e240956a5b70e4709f5c4c037595cb.bindTooltip(
+                `<div>
+                     Tsotsil - Segundo comunicado de la Caravana de documentación del proyecto de la carretera SCLC-Palenque, Chiapas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_deb95c4f9015d66736d3b29ed92537d9.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_7e0d9cba2bf5693df3ae0b7029c19534 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_7e0d9cba2bf5693df3ae0b7029c19534.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_6ef3030144d0b2e1094f572eafc536a6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_3a139345c6ea3a51b816d09a41f7714f = L.circleMarker(
+                [17.1468963, -92.539171],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6ef3030144d0b2e1094f572eafc536a6);
+        
+    
+        var popup_99b364abb28f30d44b32917269bc1eba = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f9a3099a9b997733f76a60ecfe6d9c49 = $(`<div id="html_f9a3099a9b997733f76a60ecfe6d9c49" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Convocan a movilizaciones en Simojovel por el quinto aniversario del asesinato de Simón Pedro</strong><br>                 <small><strong>📌Lugar:</strong> Simojovel, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsetzal</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Organizaciones civiles y de derechos humanos anunciaron actividades conmemorativas los días 4 y 5 de julio                 </p>                 <a href='https://oem.com.mx/elheraldodechiapas/local/convocan-a-movilizaciones-en-simojovel-por-el-quinto-aniversario-del-asesinato-de-simon-pedro-30563466' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_99b364abb28f30d44b32917269bc1eba.setContent(html_f9a3099a9b997733f76a60ecfe6d9c49);
+            
+        
+
+        circle_marker_3a139345c6ea3a51b816d09a41f7714f.bindPopup(popup_99b364abb28f30d44b32917269bc1eba)
+        ;
+
+        
+    
+    
+            circle_marker_3a139345c6ea3a51b816d09a41f7714f.bindTooltip(
+                `<div>
+                     Tsetzal - Convocan a movilizaciones en Simojovel por el quinto aniversario del asesinato de Simón Pedro
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba095219aa7f13c2ebf34e4fa704819e = L.circleMarker(
+                [17.0505058, -92.455435],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6ef3030144d0b2e1094f572eafc536a6);
+        
+    
+        var popup_f40ea88766d72ef8751f2b3e4756b41e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b7878ddf7b830201f0c43d2a8214fa1d = $(`<div id="html_b7878ddf7b830201f0c43d2a8214fa1d" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Asesinan a desplazado tras volver a Pantelhó</strong><br>                 <small><strong>📌Lugar:</strong> Pantelhó, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 17/06/2026</small><br>                 <p style="font-size:11px;">                     Miguel Pérez volvió a Guadalupe Tepeyac tras años de amenazas                 </p>                 <a href='https://elsoldechiapas.com/asesinan-a-desplazado-tras-volver-a-pantelho/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_f40ea88766d72ef8751f2b3e4756b41e.setContent(html_b7878ddf7b830201f0c43d2a8214fa1d);
+            
+        
+
+        circle_marker_ba095219aa7f13c2ebf34e4fa704819e.bindPopup(popup_f40ea88766d72ef8751f2b3e4756b41e)
+        ;
+
+        
+    
+    
+            circle_marker_ba095219aa7f13c2ebf34e4fa704819e.bindTooltip(
+                `<div>
+                     Tsotsil - Asesinan a desplazado tras volver a Pantelhó
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_6ef3030144d0b2e1094f572eafc536a6.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_e1f8afd9d387fa85db11e7b7dcd560a6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_ce516e27183de26c1583a64ae7e3d735 = L.circleMarker(
+                [17.187222, -97.962778],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1f8afd9d387fa85db11e7b7dcd560a6);
+        
+    
+        var popup_1042864849007c8b702b2e7a2f13589c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6255f5507a73c26a549ed7eddd768bce = $(`<div id="html_6255f5507a73c26a549ed7eddd768bce" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Desapariciones en Oaxaca: conflictos agrarios detrás de una crisis que suma casi 500 casos</strong><br>                 <small><strong>📌Lugar:</strong> San Juan Copala, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Triquis</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Los conflictos agrarios, las disputas por la tierra y otros factores sociales identificados en distintas regiones                 </p>                 <a href='https://www.nvinoticias.com/oaxaca/politica/desapariciones-en-oaxaca-conflictos-agrarios-detras-de-una-crisis-que-suma-casi-500-casos/189034' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_1042864849007c8b702b2e7a2f13589c.setContent(html_6255f5507a73c26a549ed7eddd768bce);
+            
+        
+
+        circle_marker_ce516e27183de26c1583a64ae7e3d735.bindPopup(popup_1042864849007c8b702b2e7a2f13589c)
+        ;
+
+        
+    
+    
+            circle_marker_ce516e27183de26c1583a64ae7e3d735.bindTooltip(
+                `<div>
+                     Triquis - Desapariciones en Oaxaca: conflictos agrarios detrás de una crisis que suma casi 500 casos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ef24e7db77e8ae0bb75606af71c833b = L.circleMarker(
+                [19.4247869, -98.9645419],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1f8afd9d387fa85db11e7b7dcd560a6);
+        
+    
+        var popup_55e0764d4ecf917e2a6f9f4f3fc2f0e2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_78d7df3f0ae2c2b85d65dbfef9fd3281 = $(`<div id="html_78d7df3f0ae2c2b85d65dbfef9fd3281" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Más de 500 habitantes de Santa María Chimalhuacán advierten que gobierno federal pretende despojarlos de mil 700 hectáreas</strong><br>                 <small><strong>📌Lugar:</strong> Santa Maria, Chimalhuacán, Estado de México</small><br>                 <small><strong>👥Pueblo:</strong> Mixteco, Zapoteco, Triqui, Otomí y Mazahua</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Más de 500 habitantes del pueblo originario de  acusaron a la SEMARNAT, CONAGUA                 </p>                 <a href='https://www.primeralinea.mx/2026/06/16/mas-de-500-habitantes-de-santa-maria-chimalhuacan-advierten-que-gobierno-federal-pretende-despojarlos-de-mil-700-hectareas-para-crear-polo-de-desarrollo-industrial-en-el-edomex/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_55e0764d4ecf917e2a6f9f4f3fc2f0e2.setContent(html_78d7df3f0ae2c2b85d65dbfef9fd3281);
+            
+        
+
+        circle_marker_0ef24e7db77e8ae0bb75606af71c833b.bindPopup(popup_55e0764d4ecf917e2a6f9f4f3fc2f0e2)
+        ;
+
+        
+    
+    
+            circle_marker_0ef24e7db77e8ae0bb75606af71c833b.bindTooltip(
+                `<div>
+                     Mixteco, Zapoteco, Triqui, Otomí y Mazahua - Más de 500 habitantes de Santa María Chimalhuacán advierten que gobierno federal pretende despojarlos de mil 700 hectáreas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c115f28908394f581f7c391f4ce5e376 = L.circleMarker(
+                [22.0193796, -103.6790517],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1f8afd9d387fa85db11e7b7dcd560a6);
+        
+    
+        var popup_3e305c183ddf7e8ad34b4a23715f02b2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9683ddda127ecc079056b1e6d8a4a2b3 = $(`<div id="html_9683ddda127ecc079056b1e6d8a4a2b3" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Voltear al norte: la lucha histórica en San Lorenzo Azqueltán</strong><br>                 <small><strong>📌Lugar:</strong> Villa Guerrero, Jalisco</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 17/06/2026</small><br>                 <p style="font-size:11px;">                     En noviembre de 2025, el asesinato de Marcos Aguilar Rojas, líder de la comunidad autónoma de San Lorenzo Azqueltán                 </p>                 <a href='https://www.gaceta.udg.mx/voltear-al-norte-la-lucha-historica-en-san-lorenzo-azqueltan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_3e305c183ddf7e8ad34b4a23715f02b2.setContent(html_9683ddda127ecc079056b1e6d8a4a2b3);
+            
+        
+
+        circle_marker_c115f28908394f581f7c391f4ce5e376.bindPopup(popup_3e305c183ddf7e8ad34b4a23715f02b2)
+        ;
+
+        
+    
+    
+            circle_marker_c115f28908394f581f7c391f4ce5e376.bindTooltip(
+                `<div>
+                     Wixárika - Voltear al norte: la lucha histórica en San Lorenzo Azqueltán
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e1f8afd9d387fa85db11e7b7dcd560a6.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_8569618ba066f4d1432c63788f69f7fb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8569618ba066f4d1432c63788f69f7fb.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_649ffce53fc6943d15c7ce035c180912 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_f70509dc4467eb40adceeece15a7a88e = L.circleMarker(
+                [20.9130501, -100.73566],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_649ffce53fc6943d15c7ce035c180912);
+        
+    
+        var popup_3b529708fcb555c4e067796c26c41d97 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_23c1c0990b12c3671ac6acf1d3c13760 = $(`<div id="html_23c1c0990b12c3671ac6acf1d3c13760" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidades indígenas rechazan representación ajena y respaldan trabajo del Plan de Justicia</strong><br>                 <small><strong>📌Lugar:</strong> San Miguel de Allende, Guanajuato</small><br>                 <small><strong>👥Pueblo:</strong> Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Electoral</small><br>                 <small><strong>📅Fecha:</strong> 17/06/2026</small><br>                 <p style="font-size:11px;">                     Autoridades comunitarias de Guanajuato y Querétaro señalaron que la representación de los pueblos indígenas                 </p>                 <a href='https://oem.com.mx/elsoldelbajio/local/pueblos-indigenas-respaldan-el-plan-de-justicia-y-exigen-respeto-a-sus-autoridades-comunitarias-30583753' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_3b529708fcb555c4e067796c26c41d97.setContent(html_23c1c0990b12c3671ac6acf1d3c13760);
+            
+        
+
+        circle_marker_f70509dc4467eb40adceeece15a7a88e.bindPopup(popup_3b529708fcb555c4e067796c26c41d97)
+        ;
+
+        
+    
+    
+            circle_marker_f70509dc4467eb40adceeece15a7a88e.bindTooltip(
+                `<div>
+                     Otomí - Comunidades indígenas rechazan representación ajena y respaldan trabajo del Plan de Justicia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_649ffce53fc6943d15c7ce035c180912.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_2de9f7a77908ca3d97c143266976cff6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_40870ea8c436030fdeb809f60065b7c6 = L.circleMarker(
+                [16.6442103, -94.928635],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2de9f7a77908ca3d97c143266976cff6);
+        
+    
+        var popup_30eda9ca8773c111ae8c0428b437f54b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_51e87f43ed15654b9c1eda4d638778f7 = $(`<div id="html_51e87f43ed15654b9c1eda4d638778f7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Asegura Profepa maquinaria por extracción ilegal en el Istmo</strong><br>                 <small><strong>📌Lugar:</strong> Ixtaltepec, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapotecos</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Como resultado de un operativo realizado los días 4 y 5 de junio para combatir la extracción ilegal                 </p>                 <a href='https://imparcialoaxaca.mx/los-municipios/asegura-profepa-maquinaria-por-extraccion-ilegal-en-el-istmo/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_30eda9ca8773c111ae8c0428b437f54b.setContent(html_51e87f43ed15654b9c1eda4d638778f7);
+            
+        
+
+        circle_marker_40870ea8c436030fdeb809f60065b7c6.bindPopup(popup_30eda9ca8773c111ae8c0428b437f54b)
+        ;
+
+        
+    
+    
+            circle_marker_40870ea8c436030fdeb809f60065b7c6.bindTooltip(
+                `<div>
+                     Zapotecos - Asegura Profepa maquinaria por extracción ilegal en el Istmo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96c4cf3054d58258673d529a9cdcf165 = L.circleMarker(
+                [20.4173494, -97.321741],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2de9f7a77908ca3d97c143266976cff6);
+        
+    
+        var popup_9cb90ebba25c76f851bba1d877abba68 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_56e3c3b6fe98cd27ad5a4cc568d46103 = $(`<div id="html_56e3c3b6fe98cd27ad5a4cc568d46103" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidades de Papantla, Veracruz se pronuncian a favor del agua y la vida declarándose en resistencia contra el fracking</strong><br>                 <small><strong>📌Lugar:</strong> Papantla, Veracruz</small><br>                 <small><strong>👥Pueblo:</strong> Totonaco</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 17/06/2026</small><br>                 <p style="font-size:11px;">                     Desde la experiencia y el dolor las comunidades Tutunakú y campesinas de Papantla                 </p>                 <a href='https://www.nofrackingmexico.mx/?utm_source=ig&utm_medium=social&utm_content=link_in_bio' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_9cb90ebba25c76f851bba1d877abba68.setContent(html_56e3c3b6fe98cd27ad5a4cc568d46103);
+            
+        
+
+        circle_marker_96c4cf3054d58258673d529a9cdcf165.bindPopup(popup_9cb90ebba25c76f851bba1d877abba68)
+        ;
+
+        
+    
+    
+            circle_marker_96c4cf3054d58258673d529a9cdcf165.bindTooltip(
+                `<div>
+                     Totonaco - Comunidades de Papantla, Veracruz se pronuncian a favor del agua y la vida declarándose en resistencia contra el fracking
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2de9f7a77908ca3d97c143266976cff6.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_5e1816f923c1cd20070e21c94be5d4a9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_5e1816f923c1cd20070e21c94be5d4a9.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var feature_group_b1de462c5968fb18000aaf6e304f9949 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_914e013376f639adcc3877f313b72e97 = L.circleMarker(
+                [22.8108241, -105.2032725],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b1de462c5968fb18000aaf6e304f9949);
+        
+    
+        var popup_0da34dcad6a7122022a25df7b01b3e03 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_24b4ae5e35f37169e47de0e249fae6fe = $(`<div id="html_24b4ae5e35f37169e47de0e249fae6fe" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>El crimen organizado ha desplazado 33 comunidades en Huajicori y Acaponeta, Nayarit</strong><br>                 <small><strong>📌Lugar:</strong> Huajicori, Nayarit</small><br>                 <small><strong>👥Pueblo:</strong> Tepehuanes del sur</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Las personas afectadas abandonaron sus viviendas, así como sus actividades económicas principales                 </p>                 <a href='https://oem.com.mx/eloccidental/mexico/el-crimen-organizado-ha-desplazado-33-comunidades-en-huajicori-y-acaponeta-nayarit-30561468' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_0da34dcad6a7122022a25df7b01b3e03.setContent(html_24b4ae5e35f37169e47de0e249fae6fe);
+            
+        
+
+        circle_marker_914e013376f639adcc3877f313b72e97.bindPopup(popup_0da34dcad6a7122022a25df7b01b3e03)
+        ;
+
+        
+    
+    
+            circle_marker_914e013376f639adcc3877f313b72e97.bindTooltip(
+                `<div>
+                     Tepehuanes del sur - El crimen organizado ha desplazado 33 comunidades en Huajicori y Acaponeta, Nayarit
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e18d64ff9ba587cd4489669c1cb6a933 = L.circleMarker(
+                [17.4905531, -99.1322116],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b1de462c5968fb18000aaf6e304f9949);
+        
+    
+        var popup_79354e28a19b4e2e3d80a85deb1a172a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1cfcdee0c81950be3050916ca5fa819c = $(`<div id="html_1cfcdee0c81950be3050916ca5fa819c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Guerrero: cuando se desplaza al pueblo, las mineras llegan</strong><br>                 <small><strong>📌Lugar:</strong> Chilapa, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 16/06/2026</small><br>                 <p style="font-size:11px;">                     Más de mil personas desplazadas, comunidades indígenas vacías y familias enteras escondidas entre cerros y refugios impr...                 </p>                 <a href='https://piedepagina.mx/guerrero-cuando-se-desplaza-al-pueblo-las-mineras-llegan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_79354e28a19b4e2e3d80a85deb1a172a.setContent(html_1cfcdee0c81950be3050916ca5fa819c);
+            
+        
+
+        circle_marker_e18d64ff9ba587cd4489669c1cb6a933.bindPopup(popup_79354e28a19b4e2e3d80a85deb1a172a)
+        ;
+
+        
+    
+    
+            circle_marker_e18d64ff9ba587cd4489669c1cb6a933.bindTooltip(
+                `<div>
+                     Nahuas - Guerrero: cuando se desplaza al pueblo, las mineras llegan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_b1de462c5968fb18000aaf6e304f9949.addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+        
+    
+            var layer_control_2b8bd6547df810b2b9b9d91ea0d78dbb_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_6322c0df4af7fe4f73be19f7d1fe85ea,
+                },
+                overlays :  {
+                    "Social" : feature_group_deb95c4f9015d66736d3b29ed92537d9,
+                    "Religioso" : feature_group_7e0d9cba2bf5693df3ae0b7029c19534,
+                    "Crimen organizado" : feature_group_6ef3030144d0b2e1094f572eafc536a6,
+                    "Agrario" : feature_group_e1f8afd9d387fa85db11e7b7dcd560a6,
+                    "Pol\u00edtico" : feature_group_8569618ba066f4d1432c63788f69f7fb,
+                    "Electoral" : feature_group_649ffce53fc6943d15c7ce035c180912,
+                    "Medioambiental" : feature_group_2de9f7a77908ca3d97c143266976cff6,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_5e1816f923c1cd20070e21c94be5d4a9,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_b1de462c5968fb18000aaf6e304f9949,
+                },
+            };
+            let layer_control_2b8bd6547df810b2b9b9d91ea0d78dbb = L.control.layers(
+                layer_control_2b8bd6547df810b2b9b9d91ea0d78dbb_layers.base_layers,
+                layer_control_2b8bd6547df810b2b9b9d91ea0d78dbb_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5fd11a8e251d2971c55c6a9b9bfe2ff1);
+
+        
+    
+            map_5fd11a8e251d2971c55c6a9b9bfe2ff1.fitBounds(
+                [[15.7935524, -92.4192662], [18.6778715, -99.2525404], [17.1468963, -92.539171], [16.6442103, -94.928635], [21.5853426, -104.8351876], [22.8108241, -105.2032725], [19.0220464, -98.2872661], [17.187222, -97.962778], [19.4247869, -98.9645419], [16.735377, -92.63873], [17.4905531, -99.1322116], [17.0505058, -92.455435], [20.4173494, -97.321741], [22.0193796, -103.6790517], [20.9130501, -100.73566]],
+                {}
+            );
+        
+</script>
+</html>
